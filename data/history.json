@@ -1658,5 +1658,15 @@
     "content": "MCP won the comparison.\n\nI was wiring an AI helper into a production app, and the real problem was simple:\nhow do you give the model the right tools without handing it the whole house?\n\nI tried two approaches.\n\nFirst was plain prompt stuffing, where I pasted docs, endpoints, and examples into the message.\nIt worked once, then got flaky as the context grew.\nAfter about 8 tool calls, the responses started drifting, and token use kept climbing.\n\nThen I switched to MCP, the Model Context Protocol — a standard way to expose only the tools and data the model needs.\nInstead of dumping everything into context, I gave the model a narrow menu of actions.\n\nThe difference was immediate.\nThe tool list stayed small.\nThe prompts stayed shorter.\nAnd the agent stopped guessing which API to call.\n\nI also tried LangChain, the orchestration layer for LLM apps, for the same job.\nIt was useful for chaining steps, but for tool access itself it felt heavier than I needed.\nMore moving parts.\nMore code to keep aligned.\n\nMy lesson:\ncontext engineering beats context dumping.\nThe model performs better when you design the room it works in, not when you keep throwing more furniture inside.\n\nFor tool use in production, MCP was the cleaner win.\n\nWhere have you seen “more context” make an AI worse?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-11-29T10:59:36.877Z",
+    "topic": "Agent Reliability",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "22ae85694273d197",
+    "content": "This week’s agent got quieter.\n\nI’m building a code-review agent for client projects and my own side work, so it can read a pull request, leave notes, and catch obvious mistakes before I do.\n\nThe first version felt smart.\nIt also got noisy fast.\n\nThis week I shipped a hard stop after 3 tool calls, tighter prompt routing, and a smaller Claude API output window so it would stop wandering across the codebase.\nClaude API is the model endpoint I send prompts to.\n\nThe metric that moved was simple:\nfalse review comments dropped from 18 in one run to 4.\nReview time also went from about 9 minutes to 3.\n\nWhat’s still broken:\nwhen the diff is huge, the agent still over-explains tiny style choices and misses the one line that actually breaks the build.\n\nThat taught me something useful.\n\nAgent reliability is not about making the bot “smarter.”\nIt is about shrinking the space where it can improvise.\n\nIf a tool can keep talking, it will.\nIf it can keep searching, it will.\nIf you want it dependable, give it fewer chances to drift.\n\nWhat’s your line for cutting an agent off before it starts inventing work?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
