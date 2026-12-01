@@ -1678,5 +1678,15 @@
     "content": "Rails handled the business rules.\n\nNode handled the waiting.\n\nThat split sounds boring until you’re shipping a product where one request writes data, sends mail, and then waits on a slow external API.\nThe part that updates the database wants safety.\nThe part that sits around waiting wants speed.\n\nI kept the core backend in Ruby on Rails because migrations, auth, and transactional email are still the fastest path for me when data has to stay correct.\nThen I put the slower, event-heavy pieces in Node.js because its async model fits long waits and lots of small I/O calls.\n\nThe tradeoff is simple.\nOne codebase is easier to reason about.\nTwo runtimes mean two stacks to maintain, two deployment paths, and more places for bugs to hide.\n\nI still chose the split.\nThe constraint most people miss is not syntax.\nIt’s failure shape.\n\nA Rails request that waits too long can block work I want done now.\nA Node worker that handles the waiting can retry, queue, and recover without holding up the main app.\n\nIf the whole system is small, I’d keep one stack.\nIf the app has clear “must be correct” and “can be slow” paths, I’d split them again.\n\nWhere do you draw the line between one backend and two?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-01T19:55:32.490Z",
+    "topic": "LLM in Production",
+    "pillar": "AI Engineering",
+    "angle": "postmortem",
+    "contentHash": "c00dd3e879985bc1",
+    "content": "The summary looked right.\nIt was wrong.\n\nI was building an LLM feature for a client project that rewrote long notes into short drafts.\nThe app shipped, users tried it, and a few outputs started missing the one detail that mattered most.\n\nThe request flow was simple:\nReact and Next.js on the front, Node.js on the back, Claude API for generation.\nBut one field kept disappearing before the prompt reached the model.\n\nI spent an hour blaming the model.\nI tightened the prompt, added examples, and even tried LangChain, the wrapper for chaining model steps.\nNothing changed.\n\nThe root cause was boring.\nA validation layer was trimming empty-looking text, and one important field was arriving as whitespace plus a hidden line break.\nThe UI showed it.\nThe API did not.\n\nOnce I normalized the input and logged the exact payload, the bug vanished in one deploy.\nNo model change.\nNo prompt magic.\nJust cleaner data.\n\nThe lesson: most “LLM failures” in production are really data problems wearing an AI costume.\n\nWhat’s the most convincing bug you’ve seen that turned out not to be the model?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
