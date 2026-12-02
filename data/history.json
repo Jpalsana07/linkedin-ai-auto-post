@@ -1688,5 +1688,15 @@
     "content": "The summary looked right.\nIt was wrong.\n\nI was building an LLM feature for a client project that rewrote long notes into short drafts.\nThe app shipped, users tried it, and a few outputs started missing the one detail that mattered most.\n\nThe request flow was simple:\nReact and Next.js on the front, Node.js on the back, Claude API for generation.\nBut one field kept disappearing before the prompt reached the model.\n\nI spent an hour blaming the model.\nI tightened the prompt, added examples, and even tried LangChain, the wrapper for chaining model steps.\nNothing changed.\n\nThe root cause was boring.\nA validation layer was trimming empty-looking text, and one important field was arriving as whitespace plus a hidden line break.\nThe UI showed it.\nThe API did not.\n\nOnce I normalized the input and logged the exact payload, the bug vanished in one deploy.\nNo model change.\nNo prompt magic.\nJust cleaner data.\n\nThe lesson: most “LLM failures” in production are really data problems wearing an AI costume.\n\nWhat’s the most convincing bug you’ve seen that turned out not to be the model?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-02T13:08:04.782Z",
+    "topic": "Multi-Agent Orchestration",
+    "pillar": "AI Engineering",
+    "angle": "contrarian-take",
+    "contentHash": "e94628ce01fd7e7d",
+    "content": "Most agent stacks are too clever.\n\nThe common pitch is simple:\nsplit one task across many agents, let them debate, and the answer gets better.\n\nI’ve found the opposite more often.\n\nFor a client automation, I tried a small multi-agent setup in Claude API with MCP, where one agent planned, one checked, and one rewrote. MCP is the menu of actions the bot can take.\n\nIt looked elegant on paper.\n\nIn practice, it added 3 failure points:\nthe planner misunderstood the task,\nthe checker repeated the same mistake,\nand the rewriter polished the wrong answer.\n\nThe whole thing took longer than a single well-prompted model call, and the logs were harder to read.\n\nAfter a few rounds, I collapsed it into one agent with a tighter prompt, one tool schema, and a clearer stop condition. The result was boring in the best way.\n\nThe strongest counterargument is real:\nmulti-agent systems help when the task is broad, messy, or needs independent verification.\n\nI agree.\n\nBut if the work is already well-bounded, more agents usually means more places to drift.\n\nThe lesson:\nstart with one sharp agent, not a committee.\n\nWhere have you seen extra agents help more than they hurt?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
