@@ -1698,5 +1698,15 @@
     "content": "Most agent stacks are too clever.\n\nThe common pitch is simple:\nsplit one task across many agents, let them debate, and the answer gets better.\n\nI’ve found the opposite more often.\n\nFor a client automation, I tried a small multi-agent setup in Claude API with MCP, where one agent planned, one checked, and one rewrote. MCP is the menu of actions the bot can take.\n\nIt looked elegant on paper.\n\nIn practice, it added 3 failure points:\nthe planner misunderstood the task,\nthe checker repeated the same mistake,\nand the rewriter polished the wrong answer.\n\nThe whole thing took longer than a single well-prompted model call, and the logs were harder to read.\n\nAfter a few rounds, I collapsed it into one agent with a tighter prompt, one tool schema, and a clearer stop condition. The result was boring in the best way.\n\nThe strongest counterargument is real:\nmulti-agent systems help when the task is broad, messy, or needs independent verification.\n\nI agree.\n\nBut if the work is already well-bounded, more agents usually means more places to drift.\n\nThe lesson:\nstart with one sharp agent, not a committee.\n\nWhere have you seen extra agents help more than they hurt?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-03T05:38:31.989Z",
+    "topic": "Real-Time Systems (WebRTC and Streaming)",
+    "pillar": "Architecture and Stack",
+    "angle": "mistake-and-lesson",
+    "contentHash": "eae9fc592982e8b5",
+    "content": "The call kept freezing at 19 seconds.\n\nWe were building a real-time audio room with WebRTC, so people could talk and hear each other with almost no delay.\nIf the delay slipped much higher, the room felt broken.\n\nThe weird part was that the network looked fine.\nAudio was flowing.\nThe app was connected.\nBut one browser tab would drift just enough that the other person started talking over themselves.\n\nWe blamed the codec first.\nThen the server.\nThen the client state.\n\nThe real mistake was simpler:\nwe treated streaming like a normal request, where the whole job finishes at once.\n\nWebRTC is a live conversation.\nIf you don’t measure jitter — the little timing swings between packets — and add a clear fallback for reconnects, you can ship something that looks connected and still feels awful.\n\nWe fixed it by watching the timing, not just the connection status.\nThe freeze disappeared in under an hour.\n\nThe lesson: in real-time systems, “connected” is not the same as “usable.”\n\nWhat do you watch first when a live stream starts feeling off?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
