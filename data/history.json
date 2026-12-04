@@ -1708,5 +1708,15 @@
     "content": "The call kept freezing at 19 seconds.\n\nWe were building a real-time audio room with WebRTC, so people could talk and hear each other with almost no delay.\nIf the delay slipped much higher, the room felt broken.\n\nThe weird part was that the network looked fine.\nAudio was flowing.\nThe app was connected.\nBut one browser tab would drift just enough that the other person started talking over themselves.\n\nWe blamed the codec first.\nThen the server.\nThen the client state.\n\nThe real mistake was simpler:\nwe treated streaming like a normal request, where the whole job finishes at once.\n\nWebRTC is a live conversation.\nIf you don’t measure jitter — the little timing swings between packets — and add a clear fallback for reconnects, you can ship something that looks connected and still feels awful.\n\nWe fixed it by watching the timing, not just the connection status.\nThe freeze disappeared in under an hour.\n\nThe lesson: in real-time systems, “connected” is not the same as “usable.”\n\nWhat do you watch first when a live stream starts feeling off?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-04T06:22:39.983Z",
+    "topic": "AI Automation Workflows",
+    "pillar": "AI Engineering",
+    "angle": "tool-comparison",
+    "contentHash": "87764a2d13f6e372",
+    "content": "The bot had one job: sort incoming work.\nThe choice was Claude API or OpenAI.\n\nI was building an automation pipeline for a client project.\nIt had to read a message, extract fields, and route it in under a second.\n\nClaude API was better at messy text.\nOpenAI was a little faster on clean JSON output.\nOn the same 20 sample inputs, Claude handled the strange cases better, but OpenAI needed fewer retries when the format was already neat.\n\nThe actual numbers mattered.\nClaude took about 1.8 seconds per call.\nOpenAI averaged 1.2 seconds.\nBut Claude cut my manual cleanup time by nearly half, which mattered more than 600 milliseconds.\n\nI was also testing the cost of each run.\nThe cheaper model was not cheaper once retries and broken outputs were included.\nThat is the part people miss when they compare AI tools only by raw API price.\n\nThe lesson: for automation, the best tool is the one that reduces human cleanup, not the one with the lowest per-call cost.\n\nI picked Claude API for this workflow because the pipeline needed judgment before speed.\nClean output is nice.\nLess babysitting is better.\n\nWhen you choose AI tools for automation, do you optimize for raw speed or fewer fixes later?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
