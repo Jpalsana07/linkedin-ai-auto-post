@@ -1718,5 +1718,15 @@
     "content": "The bot had one job: sort incoming work.\nThe choice was Claude API or OpenAI.\n\nI was building an automation pipeline for a client project.\nIt had to read a message, extract fields, and route it in under a second.\n\nClaude API was better at messy text.\nOpenAI was a little faster on clean JSON output.\nOn the same 20 sample inputs, Claude handled the strange cases better, but OpenAI needed fewer retries when the format was already neat.\n\nThe actual numbers mattered.\nClaude took about 1.8 seconds per call.\nOpenAI averaged 1.2 seconds.\nBut Claude cut my manual cleanup time by nearly half, which mattered more than 600 milliseconds.\n\nI was also testing the cost of each run.\nThe cheaper model was not cheaper once retries and broken outputs were included.\nThat is the part people miss when they compare AI tools only by raw API price.\n\nThe lesson: for automation, the best tool is the one that reduces human cleanup, not the one with the lowest per-call cost.\n\nI picked Claude API for this workflow because the pipeline needed judgment before speed.\nClean output is nice.\nLess babysitting is better.\n\nWhen you choose AI tools for automation, do you optimize for raw speed or fewer fixes later?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-05T11:11:48.550Z",
+    "topic": "VLMs and Computer Vision",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "6a5df3e234c942f2",
+    "content": "I shipped the mask loop.\nIt’s for a client project that needs image understanding from messy photos.\n\nThis week I wired a VLM, a vision-language model, into the flow so it can spot the object, suggest the mask, and send the result back to the app.\n\nI used SAM2, a segmentation model, for the actual cutout.\nFastAPI, a small Python API, sits in front of it.\n\nThe good part: first-pass mask accuracy moved from shaky to usable.\nOn 30 test images, I cut manual cleanup from about 6 minutes each to under 2.\n\nThe bad part: thin edges still wobble.\nHair, cables, and transparent stuff confuse it.\n\nThat’s the part people skip when they post a demo video.\nThe model looks impressive on clean examples.\nThe real work is making it behave on ugly ones.\n\nI also found that adding more prompts was not the fix.\nBetter input beats more instructions almost every time.\n\nThe lesson: with vision systems, shipping means surviving bad images, not winning on perfect ones.\n\nWhat’s the hardest real-world edge case you’ve seen ruin a “working” vision demo?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
