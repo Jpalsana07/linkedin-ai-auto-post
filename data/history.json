@@ -1728,5 +1728,15 @@
     "content": "I shipped the mask loop.\nIt’s for a client project that needs image understanding from messy photos.\n\nThis week I wired a VLM, a vision-language model, into the flow so it can spot the object, suggest the mask, and send the result back to the app.\n\nI used SAM2, a segmentation model, for the actual cutout.\nFastAPI, a small Python API, sits in front of it.\n\nThe good part: first-pass mask accuracy moved from shaky to usable.\nOn 30 test images, I cut manual cleanup from about 6 minutes each to under 2.\n\nThe bad part: thin edges still wobble.\nHair, cables, and transparent stuff confuse it.\n\nThat’s the part people skip when they post a demo video.\nThe model looks impressive on clean examples.\nThe real work is making it behave on ugly ones.\n\nI also found that adding more prompts was not the fix.\nBetter input beats more instructions almost every time.\n\nThe lesson: with vision systems, shipping means surviving bad images, not winning on perfect ones.\n\nWhat’s the hardest real-world edge case you’ve seen ruin a “working” vision demo?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-06T10:54:31.157Z",
+    "topic": "API Design (REST and GraphQL)",
+    "pillar": "Architecture and Stack",
+    "angle": "tradeoff-breakdown",
+    "contentHash": "a695cd2755884681",
+    "content": "One API, two very different jobs.\n\nI was building a dashboard that had to feel fast, but also power a few complex screens.\nSo I had to choose: REST for simple fetches, or GraphQL for flexible reads.\n\nThat choice matters because the frontend pays for every round trip.\nOne extra request can mean a spinner, a stale chart, or a frustrated user.\n\nI used REST for writes and GraphQL for reads.\nREST fit the boring parts better: auth, updates, webhooks, and anything that needed clear status codes.\nGraphQL fit the messy parts: one screen needed data from three places, and I did not want the browser making three separate calls.\n\nThe tradeoff was complexity.\nGraphQL can save requests, but it also adds a schema — the shared contract for what can be asked — plus resolver work and more careful caching.\nREST is simpler to debug, but it can force the frontend to stitch data together.\n\nI chose GraphQL only where the data shape kept changing.\nThat was the constraint most people miss: I was solo, so every extra endpoint cost me twice, once to build and once to keep in sync.\n\nIf the app is small, or the data is stable, REST alone is often the cleaner choice.\n\nWhere have you seen the “simpler” API become the slower one?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
