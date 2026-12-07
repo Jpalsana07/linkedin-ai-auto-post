@@ -1738,5 +1738,15 @@
     "content": "One API, two very different jobs.\n\nI was building a dashboard that had to feel fast, but also power a few complex screens.\nSo I had to choose: REST for simple fetches, or GraphQL for flexible reads.\n\nThat choice matters because the frontend pays for every round trip.\nOne extra request can mean a spinner, a stale chart, or a frustrated user.\n\nI used REST for writes and GraphQL for reads.\nREST fit the boring parts better: auth, updates, webhooks, and anything that needed clear status codes.\nGraphQL fit the messy parts: one screen needed data from three places, and I did not want the browser making three separate calls.\n\nThe tradeoff was complexity.\nGraphQL can save requests, but it also adds a schema — the shared contract for what can be asked — plus resolver work and more careful caching.\nREST is simpler to debug, but it can force the frontend to stitch data together.\n\nI chose GraphQL only where the data shape kept changing.\nThat was the constraint most people miss: I was solo, so every extra endpoint cost me twice, once to build and once to keep in sync.\n\nIf the app is small, or the data is stable, REST alone is often the cleaner choice.\n\nWhere have you seen the “simpler” API become the slower one?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-07T17:35:11.845Z",
+    "topic": "AI-Assisted Coding (how devs use AI daily)",
+    "pillar": "AI Engineering",
+    "angle": "postmortem",
+    "contentHash": "7f08e8f71adc5140",
+    "content": "Claude wrote the wrong test.\nI was building a small AI-assisted code review flow for a client project, and the bad test almost shipped with it.\nThe code looked fine in review, but the app would have broken on a simple edge case.\n\nI had been using Claude Code as a daily driver for writing and reviewing code.\nIt is fast when the task is narrow.\nIt is much less reliable when the prompt includes “also make this cleaner.”\n\nThe failure was mine, not the model’s.\n\nI had asked for a refactor, a test, and a bug fix in one go.\nThat bundled prompt — one request with too many jobs — made the model optimize for completion, not correctness.\nThe test passed against the happy path and missed the one branch that mattered.\n\nI caught it with one manual read-through and a tiny rewrite.\nI split the work into three steps: fix first, test second, cleanup last.\nThat added maybe 20 minutes.\nIt removed the guesswork.\n\nThe lesson: AI coding helps most when the task is small enough to verify by eye.\nIf I can’t explain the change in one sentence, I don’t let the agent do everything at once.\n\nWhere do you draw the line between “let the agent handle it” and “I need to inspect every line”?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
