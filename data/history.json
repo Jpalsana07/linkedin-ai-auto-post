@@ -1748,5 +1748,15 @@
     "content": "Claude wrote the wrong test.\nI was building a small AI-assisted code review flow for a client project, and the bad test almost shipped with it.\nThe code looked fine in review, but the app would have broken on a simple edge case.\n\nI had been using Claude Code as a daily driver for writing and reviewing code.\nIt is fast when the task is narrow.\nIt is much less reliable when the prompt includes “also make this cleaner.”\n\nThe failure was mine, not the model’s.\n\nI had asked for a refactor, a test, and a bug fix in one go.\nThat bundled prompt — one request with too many jobs — made the model optimize for completion, not correctness.\nThe test passed against the happy path and missed the one branch that mattered.\n\nI caught it with one manual read-through and a tiny rewrite.\nI split the work into three steps: fix first, test second, cleanup last.\nThat added maybe 20 minutes.\nIt removed the guesswork.\n\nThe lesson: AI coding helps most when the task is small enough to verify by eye.\nIf I can’t explain the change in one sentence, I don’t let the agent do everything at once.\n\nWhere do you draw the line between “let the agent handle it” and “I need to inspect every line”?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-08T13:41:53.434Z",
+    "topic": "AI Coding Hype vs Reality",
+    "pillar": "AI Engineering",
+    "angle": "contrarian-take",
+    "contentHash": "784831ede6eca762",
+    "content": "AI code is not magic.\n\nThe story online is simple:\ntype a prompt, get a feature, ship faster.\n\nI use Claude Code every day, so I’m not anti-AI.\nI’m anti-fantasy.\n\nOn one client project, I asked an AI coding agent to build a small refactor across a React app and a Node.js API.\nIt wrote code fast.\nIt also missed one edge case in a form submit path and quietly broke a 2-step flow.\n\nThe fix was 15 minutes.\nThe review took longer.\n\nThat’s the part people skip:\nAI is great at producing a first draft.\nIt is much less reliable when the code has hidden rules, state, or a weird old bug nobody wrote down.\n\nThe strongest counterargument is fair:\nAI can save hours on boilerplate, tests, and repetitive changes.\nIt absolutely can.\n\nBut the lesson is simple:\nAI coding speeds up the hands.\nIt does not replace judgment.\n\nIf you treat it like a junior dev that never sleeps, you still need to check the work.\nThat’s where the real speed comes from.\n\nWhere do you think AI coding saves the most time today, and where does it still create hidden cleanup?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
