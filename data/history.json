@@ -1758,5 +1758,15 @@
     "content": "AI code is not magic.\n\nThe story online is simple:\ntype a prompt, get a feature, ship faster.\n\nI use Claude Code every day, so I’m not anti-AI.\nI’m anti-fantasy.\n\nOn one client project, I asked an AI coding agent to build a small refactor across a React app and a Node.js API.\nIt wrote code fast.\nIt also missed one edge case in a form submit path and quietly broke a 2-step flow.\n\nThe fix was 15 minutes.\nThe review took longer.\n\nThat’s the part people skip:\nAI is great at producing a first draft.\nIt is much less reliable when the code has hidden rules, state, or a weird old bug nobody wrote down.\n\nThe strongest counterargument is fair:\nAI can save hours on boilerplate, tests, and repetitive changes.\nIt absolutely can.\n\nBut the lesson is simple:\nAI coding speeds up the hands.\nIt does not replace judgment.\n\nIf you treat it like a junior dev that never sleeps, you still need to check the work.\nThat’s where the real speed comes from.\n\nWhere do you think AI coding saves the most time today, and where does it still create hidden cleanup?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-09T15:31:08.512Z",
+    "topic": "PostgreSQL Lessons",
+    "pillar": "Architecture and Stack",
+    "angle": "mistake-and-lesson",
+    "contentHash": "5c7f51aa0419dd12",
+    "content": "The backup query crushed prod.\n\nI was adding a reporting screen to a client project, and the page needed live numbers without making the app feel slow.\n\nThe main query was fine.\nThe backup query I wrote \"just in case\" was not.\n\nIt looked harmless in development.\nIn production, PostgreSQL had to scan far more rows than I expected, and the dashboard started hanging for a few seconds every time someone opened it.\n\nI had skipped a proper index on the filter columns and leaned on a query that worked on my small local database.\nOn real data, PostgreSQL was doing honest work for too long.\n\nThe fix was simple: add the right index, trim the query, and check the plan before shipping.\n\nThe plan is PostgreSQL's route map for a query.\nIt shows whether the database is using an index or reading the whole table.\n\nThe lesson: if a screen depends on one query, test that query against real-sized data, not your laptop copy.\n\nWhich PostgreSQL mistake taught you the most?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
