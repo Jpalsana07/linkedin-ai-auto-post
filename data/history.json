@@ -1768,5 +1768,15 @@
     "content": "The backup query crushed prod.\n\nI was adding a reporting screen to a client project, and the page needed live numbers without making the app feel slow.\n\nThe main query was fine.\nThe backup query I wrote \"just in case\" was not.\n\nIt looked harmless in development.\nIn production, PostgreSQL had to scan far more rows than I expected, and the dashboard started hanging for a few seconds every time someone opened it.\n\nI had skipped a proper index on the filter columns and leaned on a query that worked on my small local database.\nOn real data, PostgreSQL was doing honest work for too long.\n\nThe fix was simple: add the right index, trim the query, and check the plan before shipping.\n\nThe plan is PostgreSQL's route map for a query.\nIt shows whether the database is using an index or reading the whole table.\n\nThe lesson: if a screen depends on one query, test that query against real-sized data, not your laptop copy.\n\nWhich PostgreSQL mistake taught you the most?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-10T17:18:52.194Z",
+    "topic": "AI Agents",
+    "pillar": "AI Engineering",
+    "angle": "tool-comparison",
+    "contentHash": "83ab31adbea21053",
+    "content": "Two agents, one inbox.\n\nI needed a bot that could read incoming emails, decide what they meant, and route them somewhere useful without me touching every message.\n\nI tried LangChain first, then MCP.\n\nLangChain is the orchestration layer — the glue that lets an app chain prompts, tools, and memory together. It got me moving fast. In about 2 days, I had a working prototype that could classify mail, draft replies, and call a few tools.\n\nBut every new step meant more custom wiring.\n\nThe tool schema — the menu of actions the bot can take — kept drifting.\nOne prompt wanted JSON.\nAnother wanted a different shape.\nA small change in one place broke the next step 3 screens later.\n\nMCP, the Model Context Protocol, felt less flashy and more boring in the best way.\n\nIt gave the agent a cleaner contract for tools.\nThe bot knew what it could do, and the app knew how to expose it.\nThat cut the brittle glue code down hard.\n\nMy rebuild took 1 evening, and the debugging got much simpler.\n\nThe lesson: for agents that depend on real tools, I would pick the stricter contract over the cleverer chain.\n\nLangChain is great for experiments.\nMCP is what I trust when the agent has to keep working after I stop staring at it.\n\nWhat would you choose for a production agent: faster setup or cleaner boundaries?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
