@@ -1778,5 +1778,15 @@
     "content": "Two agents, one inbox.\n\nI needed a bot that could read incoming emails, decide what they meant, and route them somewhere useful without me touching every message.\n\nI tried LangChain first, then MCP.\n\nLangChain is the orchestration layer — the glue that lets an app chain prompts, tools, and memory together. It got me moving fast. In about 2 days, I had a working prototype that could classify mail, draft replies, and call a few tools.\n\nBut every new step meant more custom wiring.\n\nThe tool schema — the menu of actions the bot can take — kept drifting.\nOne prompt wanted JSON.\nAnother wanted a different shape.\nA small change in one place broke the next step 3 screens later.\n\nMCP, the Model Context Protocol, felt less flashy and more boring in the best way.\n\nIt gave the agent a cleaner contract for tools.\nThe bot knew what it could do, and the app knew how to expose it.\nThat cut the brittle glue code down hard.\n\nMy rebuild took 1 evening, and the debugging got much simpler.\n\nThe lesson: for agents that depend on real tools, I would pick the stricter contract over the cleverer chain.\n\nLangChain is great for experiments.\nMCP is what I trust when the agent has to keep working after I stop staring at it.\n\nWhat would you choose for a production agent: faster setup or cleaner boundaries?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-11T18:41:58.594Z",
+    "topic": "MCP and Context Engineering",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "82d200e00915b1ea",
+    "content": "MCP broke my context budget.\n\nI’m building an AI support assistant for a client project, so non-technical users can ask one question and get a useful answer from their own docs and tools.\n\nThis week I shipped MCP, the Model Context Protocol — a standard way for the model to call external tools without me wiring every integration by hand.\n\nBefore that, every new tool meant more prompt text, more edge cases, and more room for the model to drift.\n\nAfter the change, the assistant’s first-answer success rate moved from 61% to 79% on my test set of 48 real questions.\n\nThat sounds great until you look at the broken part.\n\nThe tool schema — the menu of actions the bot can take — is now too wide.\n\nWhen I give the model every tool at once, it gets slower and sometimes picks the wrong one, even when the answer is sitting in front of it.\n\nSo the real work this week was not “adding MCP.”\n\nIt was context engineering — deciding what the model should see, when, and in what order.\n\nThe lesson: better AI systems are often built by removing context, not adding more of it.\n\nWhat gets harder in your stack when you make the tool menu bigger?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
