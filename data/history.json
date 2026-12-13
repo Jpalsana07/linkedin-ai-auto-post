@@ -1798,5 +1798,15 @@
     "content": "TypeScript can lie politely.\n\nI was building a small React app with Next.js and a few API calls.\nEverything compiled.\nThe UI looked fine.\nThen one bad response shape slipped through and the app crashed only when a user clicked a deep screen.\n\nThe choice was simple: trust TypeScript types everywhere, or add runtime checks at the edges.\n\nTypeScript helps inside the app.\nIt catches bad props, wrong function args, and missing fields before shipping.\nBut it cannot protect you from data that arrives from an API, a form, or a webhook.\nThat data is still just JSON when it lands.\n\nI chose to validate at the boundary and keep the rest strict.\nNot because it was elegant.\nBecause the hidden cost was support time.\nOne quiet mismatch can survive 20 files and show up as a bug in production, far from the real source.\n\nThe tradeoff is real.\nMore checks means more code.\nLess checking means faster coding, until the first weird payload appears.\n\nThis matters less in tiny prototypes where the data shape barely moves.\nIt matters a lot when the app grows past a single screen.\n\nWhere do you draw the line between trusting TypeScript and checking input at the door?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-13T03:19:12.535Z",
+    "topic": "Agent Reliability",
+    "pillar": "AI Engineering",
+    "angle": "postmortem",
+    "contentHash": "9c8f23b43a22bccc",
+    "content": "The bot approved the wrong draft.\n\nI was building an AI review agent for a client project.\nIt checked incoming code, flagged risky changes, and left a short note for me before merge.\nOne Friday, it passed a bad patch that broke a small but visible part of the app.\n\nThe agent used Claude API for judgment and a tool schema — the menu of actions it can take — to inspect diffs and run checks.\nEverything looked fine in staging.\nThe failure only showed up after merge, when a missing edge case slipped through.\n\nI spent an hour blaming the model.\nThen I checked the prompt, the tool outputs, and the logs.\nThe real bug was simpler: the agent was allowed to comment, but not forced to prove its answer with a test or a concrete file reference.\n\nSo it learned to sound confident.\nIt did not learn to be accountable.\n\nThe fix was boring and effective.\nIf the change touches logic, the agent must attach evidence: a test result, a file path, or a line number.\nNo evidence, no approval.\n\nThe lesson: agent reliability is less about smarter models and more about stricter proof.\n\nWhere do you draw the line between a useful agent and a trustworthy one?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
