@@ -1808,5 +1808,15 @@
     "content": "The bot approved the wrong draft.\n\nI was building an AI review agent for a client project.\nIt checked incoming code, flagged risky changes, and left a short note for me before merge.\nOne Friday, it passed a bad patch that broke a small but visible part of the app.\n\nThe agent used Claude API for judgment and a tool schema — the menu of actions it can take — to inspect diffs and run checks.\nEverything looked fine in staging.\nThe failure only showed up after merge, when a missing edge case slipped through.\n\nI spent an hour blaming the model.\nThen I checked the prompt, the tool outputs, and the logs.\nThe real bug was simpler: the agent was allowed to comment, but not forced to prove its answer with a test or a concrete file reference.\n\nSo it learned to sound confident.\nIt did not learn to be accountable.\n\nThe fix was boring and effective.\nIf the change touches logic, the agent must attach evidence: a test result, a file path, or a line number.\nNo evidence, no approval.\n\nThe lesson: agent reliability is less about smarter models and more about stricter proof.\n\nWhere do you draw the line between a useful agent and a trustworthy one?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-14T17:59:43.960Z",
+    "topic": "LLM in Production",
+    "pillar": "AI Engineering",
+    "angle": "contrarian-take",
+    "contentHash": "2bcc271554f839de",
+    "content": "The LLM was not the expensive part.\n\nThe common advice is to keep the model small, send fewer tokens, and obsess over prompt length.\nThat helps.\nBut in production, the real cost is usually everything around the model.\n\nI learned that on a client project where a Claude API flow was making a simple decision from uploaded documents.\nThe model call itself was fast.\nWhat hurt was the rest: parsing messy files, retrying bad inputs, validating outputs, and re-running the same request after a timeout.\n\nOne request could take 3 seconds on the first try and 18 seconds when the document was malformed.\nThe model was only one step in a longer chain.\n\nSo I stopped treating the LLM like the whole product.\nI started treating it like one worker inside a larger system: clean inputs, strict output checks, and a fallback when the answer looked shaky.\n\nThe strongest counterargument is fair: better prompts and cheaper models do save money.\nThey do.\nBut if the pipeline around the model is weak, you just get a cheaper failure.\n\nThe lesson: production LLM work is mostly systems work, not prompt work.\n\nWhere have you seen the hidden cost sit outside the model?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
