@@ -1818,5 +1818,15 @@
     "content": "The LLM was not the expensive part.\n\nThe common advice is to keep the model small, send fewer tokens, and obsess over prompt length.\nThat helps.\nBut in production, the real cost is usually everything around the model.\n\nI learned that on a client project where a Claude API flow was making a simple decision from uploaded documents.\nThe model call itself was fast.\nWhat hurt was the rest: parsing messy files, retrying bad inputs, validating outputs, and re-running the same request after a timeout.\n\nOne request could take 3 seconds on the first try and 18 seconds when the document was malformed.\nThe model was only one step in a longer chain.\n\nSo I stopped treating the LLM like the whole product.\nI started treating it like one worker inside a larger system: clean inputs, strict output checks, and a fallback when the answer looked shaky.\n\nThe strongest counterargument is fair: better prompts and cheaper models do save money.\nThey do.\nBut if the pipeline around the model is weak, you just get a cheaper failure.\n\nThe lesson: production LLM work is mostly systems work, not prompt work.\n\nWhere have you seen the hidden cost sit outside the model?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-15T08:56:32.049Z",
+    "topic": "React and Next.js in Production",
+    "pillar": "Architecture and Stack",
+    "angle": "mistake-and-lesson",
+    "contentHash": "93d55745fbf98e59",
+    "content": "The homepage broke after deploy.\n\nWe were shipping a React and Next.js app for a client project, and the homepage had to stay fast while we added a few server-rendered sections.\n\nThe change looked harmless.\n\nA small component touched browser-only code during server rendering, so Next.js tried to render it before the page reached the browser.\nOn my machine it worked.\nIn production, it flashed a blank section for a few seconds, then recovered.\n\nThe bug was not the feature.\nIt was the boundary.\n\nIn Next.js, server rendering means the HTML is built before JavaScript loads.\nThat is great for speed, but it means anything that depends on window, local storage, or the DOM has to wait for the browser.\n\nWe fixed it by moving that logic behind a client-only boundary and keeping the rest of the page server-rendered.\nThe page came back stable, and the deploy stayed quiet.\n\nThe lesson: in React and Next.js, the safest split is not “frontend vs backend.”\nIt is “what can run now” and “what must wait for the browser.”\n\nWhere do you draw that line in production apps?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
