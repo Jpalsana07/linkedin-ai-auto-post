@@ -1838,5 +1838,15 @@
     "content": "Two orchestrators, one messy task.\n\nI was building a multi-step agent flow that had to read a request, call tools, and hand off to the next step without me babysitting it.\n\nI compared LangChain, the agent framework, with a plain Claude API orchestration layer I wrote myself.\n\nLangChain got me to a working prototype fast.\nTool wiring, memory, and retries were there on day one.\n\nBut once I needed tight control, it started feeling heavy.\nA simple handoff turned into 4 files, a few abstractions, and more debugging than the task deserved.\n\nThe Claude API path was boring in the best way.\nI wrote the steps myself, kept the state in my own code, and could see exactly why one step failed.\n\nThat mattered when a bad tool call added 18 seconds to a run.\nWith my own orchestration, I fixed the retry logic in under an hour.\nWith the framework layer, I spent most of that time figuring out where the failure was hiding.\n\nThe lesson: for multi-agent workflows, I’d rather own the orchestration than rent it.\nFrameworks help you start, but plain code helps you ship something you can actually reason about.\n\nWhich side have you seen hold up better in production?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-17T17:20:35.323Z",
+    "topic": "AI Automation Workflows",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "0f1aa318d8473671",
+    "content": "This week’s workflow finally shipped.\n\nI’m building an AI automation pipeline for client ops work and my own side projects, so the bot can read a task, draft a response, and route the rest to me.\n\nI shipped the first version with Claude API and a small tool schema, the menu of actions the bot can take.\n\nThe useful metric moved first: manual handling time dropped from about 12 minutes to 4 minutes per task.\nThe bad metric moved too: review time went up, because the bot started being confidently wrong on edge cases.\n\nThe breakage was simple.\nIt handled clean emails well, then stumbled on mixed instructions, forwarded threads, and half-finished requests.\nThose are the real messages people send.\n\nSo I changed the workflow to stop pretending every task is ready for automation.\nNow it asks one clarifying question before it acts when confidence is low.\n\nThat single change made the system feel slower.\nIt also made it usable.\n\nMy lesson this week:\nautomation should protect humans from repetitive work, not from judgment.\n\nWhat should an AI workflow always ask before it acts?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
