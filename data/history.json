@@ -1848,5 +1848,15 @@
     "content": "This week’s workflow finally shipped.\n\nI’m building an AI automation pipeline for client ops work and my own side projects, so the bot can read a task, draft a response, and route the rest to me.\n\nI shipped the first version with Claude API and a small tool schema, the menu of actions the bot can take.\n\nThe useful metric moved first: manual handling time dropped from about 12 minutes to 4 minutes per task.\nThe bad metric moved too: review time went up, because the bot started being confidently wrong on edge cases.\n\nThe breakage was simple.\nIt handled clean emails well, then stumbled on mixed instructions, forwarded threads, and half-finished requests.\nThose are the real messages people send.\n\nSo I changed the workflow to stop pretending every task is ready for automation.\nNow it asks one clarifying question before it acts when confidence is low.\n\nThat single change made the system feel slower.\nIt also made it usable.\n\nMy lesson this week:\nautomation should protect humans from repetitive work, not from judgment.\n\nWhat should an AI workflow always ask before it acts?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-18T08:49:24.994Z",
+    "topic": "Node.js and Rails Backends",
+    "pillar": "Architecture and Stack",
+    "angle": "tradeoff-breakdown",
+    "contentHash": "de6c53a981f452f6",
+    "content": "I stopped splitting the backend.\n\nFor a while, I kept a Node.js API and a Ruby on Rails app side by side.\nOne handled the faster-moving endpoints.\nThe other held the older business logic and data rules.\n\nIt sounded clean on paper.\nTwo codebases, two deploy paths, two places to debug when something broke.\n\nThe tradeoff was simple: keep the split, or move more of the work into one Rails backend.\n\nI chose Rails for the parts that touched the database most.\nNot because Node.js was bad.\nBecause the real constraint was maintenance, not speed.\nEvery extra service meant another auth path, another set of migrations, and another chance for a small mismatch to become a late-night bug.\n\nThe surprise was how much time disappeared into glue code.\nThe actual feature work was often 20 minutes.\nThe cross-app coordination was the part that ate the day.\n\nThis tradeoff does not apply when you truly need separate runtimes for very different workloads, like real-time jobs in Node.js and a mature admin system in Rails.\n\nThe lesson: choose the backend that reduces coordination, not the one that sounds cleaner.\n\nWhere have you seen a “simple split” turn into extra work?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
