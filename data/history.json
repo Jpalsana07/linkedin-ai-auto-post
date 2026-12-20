@@ -1868,5 +1868,15 @@
     "content": "One mask was enough to fail.\n\nI was building a vision tool for a client project, and it had to spot a specific object in user images.\nIt worked in my tests, then missed the target in real photos.\nThe failure looked random, which made it worse.\n\nI had paired CLIPSeg, a text-guided mask model, with a VLM, a vision-language model that reads images and words, to decide what to keep.\nOn clean sample images, it looked solid.\nOn messy phone photos, it started drifting to the brightest object in frame.\n\nI spent 2 days tuning prompts, thresholds, and image size.\nNothing held.\n\nThe root cause was not the model.\nIt was the input.\nI was resizing every image to fit one fixed canvas, which blurred small targets and changed the shape enough to confuse the mask.\n\nOnce I kept the original aspect ratio and added a simple crop pass, the failure rate dropped fast.\nSame model.\nSame prompt.\nBetter input.\n\nThe lesson: vision systems usually fail before the model sees anything useful.\nIf the image is warped, cropped badly, or too small, no amount of prompt tweaking will save it.\n\nWhat input mistake do you think causes the most hidden failures?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-20T14:36:34.757Z",
+    "topic": "AI-Assisted Coding (how devs use AI daily)",
+    "pillar": "AI Engineering",
+    "angle": "contrarian-take",
+    "contentHash": "8231cef5ea448e64",
+    "content": "AI should not write your whole app.\n\nThe loud pitch is simple:\nlet the coding agent handle everything, ship faster, and stay out of the way.\n\nI use Claude Code every day.\nIt writes code, reviews diffs, drafts tests, and helps me ship solo.\n\nBut the fastest path is not “AI everywhere.”\nIt is “AI on the boring parts, human on the sharp edges.”\n\nLast week I had Claude Code generate a small feature in a Next.js app.\nIt wrote about 180 lines in one pass.\nThe first draft looked fine.\nThen I checked the state flow, the API contract, and one edge case around retries.\nThree places were off.\n\nIf I had trusted the first pass, I would have shipped a neat bug.\n\nThat is the part people skip.\nAI is great at filling in scaffolding.\nIt is still weak at noticing the one place where a user can fall through a crack.\n\nThe strongest counterargument is real:\nwhen the task is repetitive and well-specified, AI saves hours.\nI agree.\nI still use it for that every day.\n\nThe lesson is simple:\ntreat AI like a very fast junior pair, not an autopilot.\n\nWhat part of your code do you trust AI with, and where do you still keep your hands on the wheel?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
