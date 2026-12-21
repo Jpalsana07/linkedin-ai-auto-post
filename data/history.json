@@ -1878,5 +1878,15 @@
     "content": "AI should not write your whole app.\n\nThe loud pitch is simple:\nlet the coding agent handle everything, ship faster, and stay out of the way.\n\nI use Claude Code every day.\nIt writes code, reviews diffs, drafts tests, and helps me ship solo.\n\nBut the fastest path is not “AI everywhere.”\nIt is “AI on the boring parts, human on the sharp edges.”\n\nLast week I had Claude Code generate a small feature in a Next.js app.\nIt wrote about 180 lines in one pass.\nThe first draft looked fine.\nThen I checked the state flow, the API contract, and one edge case around retries.\nThree places were off.\n\nIf I had trusted the first pass, I would have shipped a neat bug.\n\nThat is the part people skip.\nAI is great at filling in scaffolding.\nIt is still weak at noticing the one place where a user can fall through a crack.\n\nThe strongest counterargument is real:\nwhen the task is repetitive and well-specified, AI saves hours.\nI agree.\nI still use it for that every day.\n\nThe lesson is simple:\ntreat AI like a very fast junior pair, not an autopilot.\n\nWhat part of your code do you trust AI with, and where do you still keep your hands on the wheel?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-21T13:34:21.236Z",
+    "topic": "Real-Time Systems (WebRTC and Streaming)",
+    "pillar": "Architecture and Stack",
+    "angle": "mistake-and-lesson",
+    "contentHash": "0c27ae37158a743e",
+    "content": "A 2-second delay killed the call.\n\nI was building a real-time audio flow with WebRTC — browser-to-browser audio and video — for a client project.\nPeople were connecting, but the first few seconds felt broken.\nThey would join, speak, and hear their own voice come back late.\n\nThe bug was not the network.\nIt was me sending the wrong stream into the room.\nI had mixed the live microphone track with a fallback audio track, so the session looked healthy while the actual call experience was terrible.\n\nWe had logs. We had green checks.\nWe even had the right WebSockets — live message channels between browsers — for signaling.\nNone of that mattered if the media path was wrong.\n\nFixing it took about 20 minutes.\nThe important part was realizing that real-time systems are judged by what a human hears, not by what your dashboard says.\n\nThe lesson: in streaming, a system is only good if the first second feels right.\n\nWhat have you seen break first in a live call: the network, the media path, or the signaling?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
