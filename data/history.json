@@ -1888,5 +1888,15 @@
     "content": "A 2-second delay killed the call.\n\nI was building a real-time audio flow with WebRTC — browser-to-browser audio and video — for a client project.\nPeople were connecting, but the first few seconds felt broken.\nThey would join, speak, and hear their own voice come back late.\n\nThe bug was not the network.\nIt was me sending the wrong stream into the room.\nI had mixed the live microphone track with a fallback audio track, so the session looked healthy while the actual call experience was terrible.\n\nWe had logs. We had green checks.\nWe even had the right WebSockets — live message channels between browsers — for signaling.\nNone of that mattered if the media path was wrong.\n\nFixing it took about 20 minutes.\nThe important part was realizing that real-time systems are judged by what a human hears, not by what your dashboard says.\n\nThe lesson: in streaming, a system is only good if the first second feels right.\n\nWhat have you seen break first in a live call: the network, the media path, or the signaling?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-22T12:59:07.301Z",
+    "topic": "AI Coding Hype vs Reality",
+    "pillar": "AI Engineering",
+    "angle": "tool-comparison",
+    "contentHash": "60bcd75233ab6d1c",
+    "content": "Claude Code won for me.\n\nI was comparing AI coding tools for the same job: take a messy feature, make the edits, run tests, and leave the code ready to ship.\n\nI spent 3 evenings using Claude Code and another agent inside my normal stack: React, Next.js, Node.js, and PostgreSQL.\n\nClaude Code is the coding agent that lives in the terminal.\nThe other tool was better at suggesting snippets, but weaker at following a full task across files.\n\nThat difference mattered.\n\nClaude Code handled the boring parts better:\nread the repo,\nchanged 6 files,\nran tests,\nnoticed a broken import,\nfixed it,\nand kept going.\n\nThe other tool gave me faster first drafts.\nBut I still had to copy, paste, and stitch the pieces together myself.\n\nThat is the real split I keep seeing with AI coding hype.\n\nSome tools are great at producing code.\nClaude Code is better at finishing work.\n\nAnd finishing is the expensive part.\n\nMy lesson: I do not care which tool writes the first 30%.\nI care which one gets me to a clean PR with fewer handoffs.\n\nWhich AI coding tool has actually saved you the most finishing time?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
