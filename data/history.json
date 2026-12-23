@@ -1898,5 +1898,15 @@
     "content": "Claude Code won for me.\n\nI was comparing AI coding tools for the same job: take a messy feature, make the edits, run tests, and leave the code ready to ship.\n\nI spent 3 evenings using Claude Code and another agent inside my normal stack: React, Next.js, Node.js, and PostgreSQL.\n\nClaude Code is the coding agent that lives in the terminal.\nThe other tool was better at suggesting snippets, but weaker at following a full task across files.\n\nThat difference mattered.\n\nClaude Code handled the boring parts better:\nread the repo,\nchanged 6 files,\nran tests,\nnoticed a broken import,\nfixed it,\nand kept going.\n\nThe other tool gave me faster first drafts.\nBut I still had to copy, paste, and stitch the pieces together myself.\n\nThat is the real split I keep seeing with AI coding hype.\n\nSome tools are great at producing code.\nClaude Code is better at finishing work.\n\nAnd finishing is the expensive part.\n\nMy lesson: I do not care which tool writes the first 30%.\nI care which one gets me to a clean PR with fewer handoffs.\n\nWhich AI coding tool has actually saved you the most finishing time?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-23T09:07:26.276Z",
+    "topic": "AI Agents",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "c2bbd1bf79e1ee15",
+    "content": "The agent finally hit inboxes.\n\nI’m building an AI agent for a client project that triages email and drafts replies, with the full app around it.\nThis week I shipped the review step, so the agent now checks its own draft before sending anything out.\n\nThe part I changed was the tool schema, the menu of actions the bot can take.\nBefore that, the agent had too much freedom.\nIt would draft a decent reply, then wander into a follow-up action that didn’t belong.\n\nAfter the change, first-response accuracy moved from 68% to 84% on my test set of 50 emails.\nThat sounds good until you see the broken part:\nthe review step added 1.4 seconds, and on messy threads the agent still over-explains itself.\n\nI also found one annoying pattern.\nWhen the email has attachments and a short subject line, the agent gets cautious and asks for human help too early.\nThat is better than hallucinating.\nIt is still not great for speed.\n\nThe lesson: with agents, shipping the guardrail is not enough.\nYou also have to watch what the guardrail changes in the user experience.\n\nWhat would you fix first: speed, confidence, or the review step itself?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
