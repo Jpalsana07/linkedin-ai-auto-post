@@ -1908,5 +1908,15 @@
     "content": "The agent finally hit inboxes.\n\nI’m building an AI agent for a client project that triages email and drafts replies, with the full app around it.\nThis week I shipped the review step, so the agent now checks its own draft before sending anything out.\n\nThe part I changed was the tool schema, the menu of actions the bot can take.\nBefore that, the agent had too much freedom.\nIt would draft a decent reply, then wander into a follow-up action that didn’t belong.\n\nAfter the change, first-response accuracy moved from 68% to 84% on my test set of 50 emails.\nThat sounds good until you see the broken part:\nthe review step added 1.4 seconds, and on messy threads the agent still over-explains itself.\n\nI also found one annoying pattern.\nWhen the email has attachments and a short subject line, the agent gets cautious and asks for human help too early.\nThat is better than hallucinating.\nIt is still not great for speed.\n\nThe lesson: with agents, shipping the guardrail is not enough.\nYou also have to watch what the guardrail changes in the user experience.\n\nWhat would you fix first: speed, confidence, or the review step itself?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-24T09:24:00.943Z",
+    "topic": "API Design (REST and GraphQL)",
+    "pillar": "Architecture and Stack",
+    "angle": "tradeoff-breakdown",
+    "contentHash": "09515a6cacd90e3d",
+    "content": "REST looked slower on paper.\n\nGraphQL looked cleaner in demos.\n\nI had to choose one API shape for a production app where the frontend and backend moved together, but not always at the same speed.\n\nThe question was simple: do we send fixed endpoints with fixed responses, or let the client ask for exactly what it needs?\n\nREST gives you obvious routes, easy caching, and fewer surprises.\nGraphQL gives you one endpoint and less over-fetching, which sounds great until the schema starts growing like a second product.\n\nI chose REST for the core app and kept GraphQL out of the hot path.\n\nThe reason was not style.\nIt was a constraint most people miss: predictable debugging.\n\nWith REST, when something breaks, I can trace one request, one controller, one response.\nWith GraphQL, a single screen can touch 5 resolvers and hide the real failure behind a pretty query.\n\nThat mattered more than shaving a few extra fields off the response.\n\nIf the app is mostly one client, or the UI changes every week, GraphQL can be worth it.\nIf the priority is simple ops and fast incident fixes, REST stays easier to live with.\n\nI now pick the API that will be easiest to debug at 2 a.m.\n\nWhat do you optimize for first when choosing an API shape?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
