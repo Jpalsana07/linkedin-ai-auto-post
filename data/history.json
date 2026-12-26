@@ -1928,5 +1928,15 @@
     "content": "The bot answered with confidence.\nIt was wrong for the right reason.\n\nI was building an MCP server — a connector that lets an AI agent use outside tools — for a client project.\nThe goal was simple: let the agent read a few internal docs, then answer support-style questions without guessing.\nOn the first test, it returned a clean, well-written answer that missed the actual policy.\n\nI spent two hours checking the model.\nThe bug was in the context engineering — how the right facts are packed into the prompt.\n\nI had sent too many documents at once.\nThe important rule was buried under a wall of similar text, so the model latched onto the wrong paragraph and sounded certain anyway.\n\nI fixed it by shrinking the context to 3 source docs, adding a short summary before the raw text, and making the tool return only the exact section needed.\nSame model.\nSame API.\nDifferent inputs.\n\nThat was the postmortem: the model was not the failure.\nThe context was.\n\nMy lesson is simple:\nif you feed an AI too much mixed-up information, it will still answer like it understood you.\n\nWhat do you trust more in AI systems: smarter models or tighter context?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-26T16:58:48.860Z",
+    "topic": "Agent Reliability",
+    "pillar": "AI Engineering",
+    "angle": "contrarian-take",
+    "contentHash": "a132cc7f08eb21d7",
+    "content": "Most agent advice is backwards.\n\nPeople want more autonomy.\nI want more handrails.\n\nThe popular story says a good agent should roam free, plan its own steps, and recover from anything.\nThat sounds elegant in a demo.\nIt breaks fast in production.\n\nI hit this while building a small automation on Claude API and MCP, where MCP is the menu of actions the agent can take.\nThe agent could read a document, decide what to do, and move on.\n\nIt also hallucinated a “done” state once.\nNot because the model was bad.\nBecause I gave it too much freedom and too little structure.\n\nThe fix was boring.\nI narrowed the tool list.\nI added one explicit checkpoint after each risky step.\nI made the agent ask for confirmation before anything irreversible.\nTotal refactor: about 2 hours.\n\nThat changed reliability more than any prompt tweak.\n\nThe hot take: agent reliability comes from constraints, not cleverness.\n\nThe strongest counterargument is speed.\nLoose agents can feel faster, and for tiny tasks they are.\nBut the moment a workflow touches email, docs, or code, one wrong guess costs more than five careful steps.\n\nI’d rather have an agent that moves a little slower and tells the truth.\n\nWhat guardrail has saved you from the smartest mistake?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
