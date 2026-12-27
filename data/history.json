@@ -1938,5 +1938,15 @@
     "content": "Most agent advice is backwards.\n\nPeople want more autonomy.\nI want more handrails.\n\nThe popular story says a good agent should roam free, plan its own steps, and recover from anything.\nThat sounds elegant in a demo.\nIt breaks fast in production.\n\nI hit this while building a small automation on Claude API and MCP, where MCP is the menu of actions the agent can take.\nThe agent could read a document, decide what to do, and move on.\n\nIt also hallucinated a “done” state once.\nNot because the model was bad.\nBecause I gave it too much freedom and too little structure.\n\nThe fix was boring.\nI narrowed the tool list.\nI added one explicit checkpoint after each risky step.\nI made the agent ask for confirmation before anything irreversible.\nTotal refactor: about 2 hours.\n\nThat changed reliability more than any prompt tweak.\n\nThe hot take: agent reliability comes from constraints, not cleverness.\n\nThe strongest counterargument is speed.\nLoose agents can feel faster, and for tiny tasks they are.\nBut the moment a workflow touches email, docs, or code, one wrong guess costs more than five careful steps.\n\nI’d rather have an agent that moves a little slower and tells the truth.\n\nWhat guardrail has saved you from the smartest mistake?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-27T09:27:28.731Z",
+    "topic": "PostgreSQL Lessons",
+    "pillar": "Architecture and Stack",
+    "angle": "mistake-and-lesson",
+    "contentHash": "faddf31b2fbd5865",
+    "content": "I broke one table, then the app froze.\n\nI was shipping a small production feature in PostgreSQL, and one bad migration was enough to stall the whole release.\nThe app was supposed to save a form, write an audit row, and keep moving.\nInstead, a schema change hit live traffic and the write path started failing in a way that looked unrelated.\n\nThe mistake was simple.\nI changed a column type without checking every query that touched it.\nPostgreSQL did exactly what it should: it protected the data and refused the unsafe write.\n\nThe fix took less than an hour.\nThe cleanup took longer, because I had to trace which code path still expected the old shape.\n\nThat was the useful part.\n\nPostgreSQL is very forgiving until it isn’t.\nIf you treat migrations like harmless housekeeping, production will remind you that schema is code.\n\nThe lesson: every schema change needs a rollback plan before it needs a deploy.\n\nWhat’s the most expensive migration mistake you’ve seen?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
