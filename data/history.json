@@ -1948,5 +1948,15 @@
     "content": "I broke one table, then the app froze.\n\nI was shipping a small production feature in PostgreSQL, and one bad migration was enough to stall the whole release.\nThe app was supposed to save a form, write an audit row, and keep moving.\nInstead, a schema change hit live traffic and the write path started failing in a way that looked unrelated.\n\nThe mistake was simple.\nI changed a column type without checking every query that touched it.\nPostgreSQL did exactly what it should: it protected the data and refused the unsafe write.\n\nThe fix took less than an hour.\nThe cleanup took longer, because I had to trace which code path still expected the old shape.\n\nThat was the useful part.\n\nPostgreSQL is very forgiving until it isn’t.\nIf you treat migrations like harmless housekeeping, production will remind you that schema is code.\n\nThe lesson: every schema change needs a rollback plan before it needs a deploy.\n\nWhat’s the most expensive migration mistake you’ve seen?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-28T19:09:19.242Z",
+    "topic": "LLM in Production",
+    "pillar": "AI Engineering",
+    "angle": "tool-comparison",
+    "contentHash": "44b055b7c29df84a",
+    "content": "Two tools, one production problem.\n\nI needed an LLM feature to answer users without turning every request into a mini science project.\n\nSo I tested LangChain, the orchestration wrapper, against plain Claude API calls with my own code around them.\n\nWith LangChain, the first prototype took me about 2 days.\nThe chaining looked neat on paper, but I spent time tracing where the prompt changed, where the output got parsed, and where retries were hiding.\n\nWith plain Claude API, I had the same feature working in a few hours.\nI could see every prompt, every response, every fallback.\nWhen something broke, the failure was obvious.\n\nThe product was simple enough: send a request, get a structured answer, validate it, and retry once if the format was bad.\nThat did not need a framework with extra abstraction.\n\nLangChain is useful when the flow gets complex and you want its built-in pieces.\nBut for most production LLM features, I want fewer moving parts and fewer invisible choices.\n\nMy winner is plain Claude API plus a small layer I own.\n\nThe lesson: in production, control beats convenience when the feature is small and the failure modes matter.\n\nWhat do you trust more for LLM features: a framework or your own code?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
