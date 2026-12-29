@@ -1958,5 +1958,15 @@
     "content": "Two tools, one production problem.\n\nI needed an LLM feature to answer users without turning every request into a mini science project.\n\nSo I tested LangChain, the orchestration wrapper, against plain Claude API calls with my own code around them.\n\nWith LangChain, the first prototype took me about 2 days.\nThe chaining looked neat on paper, but I spent time tracing where the prompt changed, where the output got parsed, and where retries were hiding.\n\nWith plain Claude API, I had the same feature working in a few hours.\nI could see every prompt, every response, every fallback.\nWhen something broke, the failure was obvious.\n\nThe product was simple enough: send a request, get a structured answer, validate it, and retry once if the format was bad.\nThat did not need a framework with extra abstraction.\n\nLangChain is useful when the flow gets complex and you want its built-in pieces.\nBut for most production LLM features, I want fewer moving parts and fewer invisible choices.\n\nMy winner is plain Claude API plus a small layer I own.\n\nThe lesson: in production, control beats convenience when the feature is small and the failure modes matter.\n\nWhat do you trust more for LLM features: a framework or your own code?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-29T10:01:28.434Z",
+    "topic": "Multi-Agent Orchestration",
+    "pillar": "AI Engineering",
+    "angle": "build-in-public",
+    "contentHash": "b5859f9dd148c2fa",
+    "content": "This week’s build got stranger.\n\nI’m shipping a multi-agent system for a client project, and it has to read documents, review code, and route work without me babysitting every step.\n\nI pushed one change that cut manual triage from 18 minutes to 6.\n\nThe setup is simple on paper:\none agent reads the input,\none agent decides what kind of work it is,\none agent handles the action.\n\nThe part that broke was the handoff.\n\nEach agent was “right” in isolation.\nTogether, they kept passing half-finished context and missing the one detail that mattered.\n\nI fixed it by making the tool schema — the menu of actions the bot can take — much stricter.\nLess freedom.\nMore clarity.\n\nThat helped.\nThe system now chooses the right path faster, and the logs are finally readable.\n\nBut one thing is still broken:\nwhen the first agent is uncertain, the whole chain still slows down instead of recovering cleanly.\n\nThat’s the part I’m working on now.\n\nThe lesson: multi-agent systems fail at the seams, not inside the agents.\n\nWhat kind of handoff would you trust most in a system like this?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
