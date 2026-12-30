@@ -1968,5 +1968,15 @@
     "content": "This week’s build got stranger.\n\nI’m shipping a multi-agent system for a client project, and it has to read documents, review code, and route work without me babysitting every step.\n\nI pushed one change that cut manual triage from 18 minutes to 6.\n\nThe setup is simple on paper:\none agent reads the input,\none agent decides what kind of work it is,\none agent handles the action.\n\nThe part that broke was the handoff.\n\nEach agent was “right” in isolation.\nTogether, they kept passing half-finished context and missing the one detail that mattered.\n\nI fixed it by making the tool schema — the menu of actions the bot can take — much stricter.\nLess freedom.\nMore clarity.\n\nThat helped.\nThe system now chooses the right path faster, and the logs are finally readable.\n\nBut one thing is still broken:\nwhen the first agent is uncertain, the whole chain still slows down instead of recovering cleanly.\n\nThat’s the part I’m working on now.\n\nThe lesson: multi-agent systems fail at the seams, not inside the agents.\n\nWhat kind of handoff would you trust most in a system like this?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-30T09:54:08.104Z",
+    "topic": "Freelance Client Lessons",
+    "pillar": "Founder and Career",
+    "angle": "tradeoff-breakdown",
+    "contentHash": "28e89ffda26f8b75",
+    "content": "One cron job, two choices.\n\nI was building a small freelance automation on GitHub Actions — a free scheduler that runs code on a timer.\n\nThe job had to fetch data, process it, and send a clean result without anyone babysitting it.\n\nThe decision was simple on paper: run everything in one script, or split it into smaller steps.\n\nOne script is faster to ship.\nSmaller steps are easier to debug when something breaks at 2 a.m.\n\nI chose the single-script route for this one.\n\nWhy? Because the real constraint was not code quality.\nIt was latency and setup time.\nEvery extra step meant more moving parts, more auth checks, and more chances for a flaky retry to cost me another run.\n\nSo I kept the flow tight, added clear logs, and accepted that I would have to revisit it later if the logic grew.\n\nThat tradeoff would not fit every system.\n\nIf the job touches money, user-facing emails, or anything that must never run twice, I would split it earlier and pay the complexity cost upfront.\n\nThe lesson: pick the structure that matches the failure you can actually afford.\n\nWhat tradeoff do you choose first when a freelance build has to stay simple?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
