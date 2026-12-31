@@ -1978,5 +1978,15 @@
     "content": "One cron job, two choices.\n\nI was building a small freelance automation on GitHub Actions — a free scheduler that runs code on a timer.\n\nThe job had to fetch data, process it, and send a clean result without anyone babysitting it.\n\nThe decision was simple on paper: run everything in one script, or split it into smaller steps.\n\nOne script is faster to ship.\nSmaller steps are easier to debug when something breaks at 2 a.m.\n\nI chose the single-script route for this one.\n\nWhy? Because the real constraint was not code quality.\nIt was latency and setup time.\nEvery extra step meant more moving parts, more auth checks, and more chances for a flaky retry to cost me another run.\n\nSo I kept the flow tight, added clear logs, and accepted that I would have to revisit it later if the logic grew.\n\nThat tradeoff would not fit every system.\n\nIf the job touches money, user-facing emails, or anything that must never run twice, I would split it earlier and pay the complexity cost upfront.\n\nThe lesson: pick the structure that matches the failure you can actually afford.\n\nWhat tradeoff do you choose first when a freelance build has to stay simple?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2026-12-31T13:29:56.807Z",
+    "topic": "AI Automation Workflows",
+    "pillar": "AI Engineering",
+    "angle": "postmortem",
+    "contentHash": "8a34013724ce1807",
+    "content": "One silent retry hid the bug.\n\nI was building an AI automation workflow for a client project.\nIt read incoming messages, classified them, and drafted replies.\nOne path kept failing, but the dashboard stayed green.\n\nThe workflow used Claude API for text generation and a small Node.js job to move messages through each step.\nThe first draft looked fine.\nThe failure only showed up when a later step expected a field that never got filled.\n\nI spent an hour checking prompts, then another 20 minutes blaming the model.\nThe real problem was boring: my retry logic was re-running the same broken step without resetting the data.\nSo the bad payload kept getting recycled, and every retry made the bug harder to spot.\n\nOnce I logged the full payload at each step, the issue was obvious in 2 minutes.\n\nThe lesson: in automation, retries are not fixes.\nIf you retry bad state, you just hide the failure longer.\n\nNow I treat every step like a checkpoint.\nIf the shape of the data changes, I stop the run and make it fail loudly.\n\nWhere have you seen retries make a broken workflow look healthy?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
