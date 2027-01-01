@@ -1988,5 +1988,15 @@
     "content": "One silent retry hid the bug.\n\nI was building an AI automation workflow for a client project.\nIt read incoming messages, classified them, and drafted replies.\nOne path kept failing, but the dashboard stayed green.\n\nThe workflow used Claude API for text generation and a small Node.js job to move messages through each step.\nThe first draft looked fine.\nThe failure only showed up when a later step expected a field that never got filled.\n\nI spent an hour checking prompts, then another 20 minutes blaming the model.\nThe real problem was boring: my retry logic was re-running the same broken step without resetting the data.\nSo the bad payload kept getting recycled, and every retry made the bug harder to spot.\n\nOnce I logged the full payload at each step, the issue was obvious in 2 minutes.\n\nThe lesson: in automation, retries are not fixes.\nIf you retry bad state, you just hide the failure longer.\n\nNow I treat every step like a checkpoint.\nIf the shape of the data changes, I stop the run and make it fail loudly.\n\nWhere have you seen retries make a broken workflow look healthy?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2027-01-01T13:58:40.060Z",
+    "topic": "TypeScript Pitfalls",
+    "pillar": "Architecture and Stack",
+    "angle": "contrarian-take",
+    "contentHash": "029735aaff50c4e3",
+    "content": "TypeScript saved this app?\n\nI used to believe that too.\n\nThe common advice is simple: add stricter types, and the bugs disappear.\nMore type safety, less runtime pain.\nSounds clean on a slide.\n\nMy hot take: TypeScript helps most when it is boring.\n\nI was building a React and Next.js dashboard with a Node.js API.\nThe code was full of “clever” types, conditional generics, and shared utility shapes.\nIt looked elegant until one API response changed shape in production.\n\nTypeScript was happy.\nThe browser was not.\n\nThe bug was tiny: one field could be missing, and the type system had been taught to trust the wrong shape.\nWe spent an hour chasing a UI issue that was really a data issue.\n\nAfter that, I stopped treating types like a substitute for validation.\nI now keep the boundary strict with simple runtime checks, then let TypeScript do what it is best at: catching bad code inside the app.\n\nThat is the part people miss.\nTypeScript is not the safety net.\nIt is the map.\n\nThe strongest counterargument is fair: without TypeScript, a large codebase gets messy fast.\nI agree.\nI still use it every day.\n\nBut the lesson is simple:\nTypeScript should describe reality, not invent it.\n\nWhere has TypeScript helped you most, and where did it quietly let a bug through?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
