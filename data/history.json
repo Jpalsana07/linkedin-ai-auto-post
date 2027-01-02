@@ -1998,5 +1998,15 @@
     "content": "TypeScript saved this app?\n\nI used to believe that too.\n\nThe common advice is simple: add stricter types, and the bugs disappear.\nMore type safety, less runtime pain.\nSounds clean on a slide.\n\nMy hot take: TypeScript helps most when it is boring.\n\nI was building a React and Next.js dashboard with a Node.js API.\nThe code was full of “clever” types, conditional generics, and shared utility shapes.\nIt looked elegant until one API response changed shape in production.\n\nTypeScript was happy.\nThe browser was not.\n\nThe bug was tiny: one field could be missing, and the type system had been taught to trust the wrong shape.\nWe spent an hour chasing a UI issue that was really a data issue.\n\nAfter that, I stopped treating types like a substitute for validation.\nI now keep the boundary strict with simple runtime checks, then let TypeScript do what it is best at: catching bad code inside the app.\n\nThat is the part people miss.\nTypeScript is not the safety net.\nIt is the map.\n\nThe strongest counterargument is fair: without TypeScript, a large codebase gets messy fast.\nI agree.\nI still use it every day.\n\nBut the lesson is simple:\nTypeScript should describe reality, not invent it.\n\nWhere has TypeScript helped you most, and where did it quietly let a bug through?",
     "provider": "openai",
     "model": "gpt-5.4-mini"
+  },
+  {
+    "date": "2027-01-02T15:24:15.791Z",
+    "topic": "VLMs and Computer Vision",
+    "pillar": "AI Engineering",
+    "angle": "mistake-and-lesson",
+    "contentHash": "b158a83cc897429a",
+    "content": "A mask shipped upside down.\n\nI was building a computer-vision step for a production app, where a vision-language model, or VLM, had to point at the right region in an image.\n\nThe result looked fine in my local tests.\nIn production, it was quietly wrong on rotated photos.\n\nThe bug was simple.\nI had assumed the image coordinates were the same after upload.\nThey were not.\n\nThe model was using SAM2, a segmentation model that draws object masks, and the mask looked correct only because I was testing with perfectly aligned images.\nOnce real photos came in from phones, the box and the image orientation drifted apart.\nThe overlay still rendered.\nJust on the wrong side of the object.\n\nIt took about 2 hours to trace through the preprocessing, the resize step, and the final coordinate mapping.\nThe fix was one small transform before inference, plus one more check before saving the mask.\n\nThe lesson: vision bugs are often not model bugs, they are geometry bugs.\n\nIf the pixels move, every assumption after that has to move too.\n\nWhere have you seen a “smart” model fail for a very unglamorous reason?",
+    "provider": "openai",
+    "model": "gpt-5.4-mini"
   }
 ]
